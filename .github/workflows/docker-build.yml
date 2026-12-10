@@ -86,7 +86,7 @@ jobs:
 
 
              echo 'Wisecow deployment successful'
-             kubectl get deployment wisecow"
+sudo kubectl get deployment wisecow"
 
       - name: Clean up SSH key
         if: always()
