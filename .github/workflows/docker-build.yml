@@ -1,3 +1,4 @@
+
 name: Wisecow CI/CD
 
 on:
@@ -53,14 +54,11 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/wisecow_key
           chmod 600 ~/.ssh/wisecow_key
-
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-     
       - name: Deploy to K3s with rollback
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -83,10 +81,6 @@ jobs:
 
              echo 'Wisecow deployment successful'
              sudo kubectl get deployment wisecow"
-
-
-             echo 'Wisecow deployment successful'
-sudo kubectl get deployment wisecow"
 
       - name: Clean up SSH key
         if: always()
