@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: wisecow
-          image: docker.io/library/wisecow:1.1
-          imagePullPolicy: Never
+          image: kunalprajapat854/wisecow:latest
+          imagePullPolicy:  IfNotPresent
           ports:
             - name: http
               containerPort: 4499
