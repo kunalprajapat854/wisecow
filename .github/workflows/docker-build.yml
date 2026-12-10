@@ -60,6 +60,7 @@ jobs:
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
+     
       - name: Deploy to K3s with rollback
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -71,14 +72,18 @@ jobs:
             -o UserKnownHostsFile=~/.ssh/known_hosts \
             "$EC2_USER@$EC2_HOST" \
             "set -e
-             kubectl set image deployment/wisecow wisecow=kunalprajapat854/wisecow:$IMAGE_TAG
+             sudo kubectl set image deployment/wisecow wisecow=kunalprajapat854/wisecow:$IMAGE_TAG
 
-             if ! kubectl rollout status deployment/wisecow --timeout=180s; then
+             if ! sudo kubectl rollout status deployment/wisecow --timeout=180s; then
                echo 'Deployment failed. Rolling back...'
-               kubectl rollout undo deployment/wisecow
-               kubectl rollout status deployment/wisecow --timeout=180s
+               sudo kubectl rollout undo deployment/wisecow
+               sudo kubectl rollout status deployment/wisecow --timeout=180s
                exit 1
              fi
+
+             echo 'Wisecow deployment successful'
+             sudo kubectl get deployment wisecow"
+
 
              echo 'Wisecow deployment successful'
              kubectl get deployment wisecow"
